@@ -1,0 +1,399 @@
+ :root{ --vh-total: 100vh; --vh-top: 42vh; --vh-bottom: 58vh; }
+    body{ padding: .75rem; }
+    .card-header{ padding: .5rem .75rem; }
+    .card-body{ padding: .75rem; }
+    .circulo-qualificador-leve { background:#198754; }
+    .circulo-qualificador-medio { background:#ffc107; }
+    .circulo-qualificador-grave { background:#dc3545; }
+    .circulo { width:12px; height:12px; border-radius:50%; display:inline-block; margin-left:6px; }
+    .form-range { --bs-form-range-thumb-bg: #0d6efd; }
+    .enquadramentos-card{ max-height: var(--vh-top); }
+    .enquadramentos-card .table-scroll{ max-height: calc(var(--vh-top) - 90px); overflow:auto; }
+    .params-wrap{ max-height: var(--vh-bottom); }
+    .params-card .card-body,
+    .aaa-card .card-body{ max-height: calc(var(--vh-bottom) - 110px); overflow:auto; }
+    .resultado-card .card-body{ max-height: calc(var(--vh-bottom) - 110px); overflow:auto; }
+    .btn-toggle { text-decoration: none; }
+    
+    @media (max-width: 991.98px){
+      :root{ --vh-top: 38vh; --vh-bottom: 62vh; }
+    }
+    @media print { .btn-imprimir, #filtroEnquadramentos { display:none !important; } body { padding: 0; } }
+  
+
+    /* MODO NORMAL (como já está) */
+    .enquadramentos-card { max-height: var(--vh-top); }
+    .enquadramentos-card .table-scroll {
+    max-height: calc(var(--vh-top) - 90px);
+    overflow: auto;
+    }
+
+   
+
+/* === BORDAS ESCURECIDAS (externas e internas) === */
+.table, .table-bordered, .table>:not(caption)>*>*, .table-bordered>:not(caption)>*>* {
+  border-color: #000 !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+.card, .card-header, .card-footer { border-color: #000 !important; border-width:1px !important; }
+.card-header { border-bottom:1px solid #000 !important; }
+.card-footer { border-top:1px solid #000 !important; }
+
+@media print {
+  html, body { width: 190mm; height: auto; font-size: 11px; }
+  .row.g-2 { --bs-gutter-x: .5rem; --bs-gutter-y: .5rem; }
+  .card-header, .card-body { padding: .5rem !important; }
+  .enquadramentos-card, .params-wrap,
+  .params-card .card-body, .aaa-card .card-body, .resultado-card .card-body {
+    max-height: none !important; overflow: visible !important;
+  }
+  thead { position: static !important; }
+  .card, .table { break-inside: avoid; page-break-inside: avoid; }
+  .btn-imprimir, #filtroEnquadramentos { display:none !important; }
+  .container-fluid { zoom: 0.9; } /* reduz ligeiramente para caber em 1 página */
+}
+
+
+/* Caixas de seleção com bordas mais escuras */
+.form-check-input {
+  border: 2px solid #000 !important;
+  box-shadow: none !important;
+  accent-color: #000;
+}
+.form-check-input:checked {
+  background-color: #000 !important;
+  border-color: #000 !important;
+}
+/* altura padrão com rolagem interna */
+.table-scroll {
+  max-height: 50vh;
+  overflow: auto;
+}
+
+/* expandida: ocupa toda a altura necessária e empurra o resto da página */
+.enquadramentos-card.expanded .table-scroll {
+  max-height: none;   /* remove limite */
+  overflow: visible;  /* rolagem passa a ser da página */
+}
+
+/* opcional: borda visual quando expandida */
+.enquadramentos-card.expanded {
+  box-shadow: 0 0 0 2px rgba(13,110,253,.25);
+}
+
+
+
+/* === IMPRESSÃO AJUSTADA (largura 1 página, altura múltiplas) === */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  html, body { width: auto; max-width: none; font-size: 11px; }
+  .container-fluid { width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+  .row.g-2 { --bs-gutter-x: .5rem; --bs-gutter-y: .5rem; }
+  .card-header, .card-body { padding: .5rem !important; }
+  /* liberar quebras verticais, mas manter largura */
+  .enquadramentos-card, .params-wrap,
+  .params-card .card-body, .aaa-card .card-body, .resultado-card .card-body {
+    max-height: none !important; overflow: visible !important;
+  }
+  thead { position: static !important; display: table-header-group; }
+  .card, .table { break-inside: auto; page-break-inside: auto; }
+  .btn-imprimir, #filtroEnquadramentos { display:none !important; }
+}
+
+
+/* === Bordas internas escuras nos cards de Qualificadores e AAA === */
+.params-card .card-body > .mb-2,
+.params-card .card-body > .mb-0 {
+  border: 1px solid #000 !important;
+  border-radius: .375rem;
+  padding: .5rem;
+  margin-bottom: .5rem !important;
+}
+.aaa-card .card-body .row.g-2 > [class^="col-"] {
+  border: 1px solid #000 !important;
+  border-radius: .375rem;
+  padding: .5rem;
+}
+.aaa-card .form-check {
+  border: 1px solid #000 !important;
+  border-radius: .375rem;
+  padding: .375rem .5rem;
+  margin-bottom: .35rem !important;
+}
+/* inputs numéricos e sliders com contorno mais escuro para reforçar */
+.params-card input.form-control,
+.aaa-card input.form-control {
+  border-color: #000 !important;
+}
+.params-card .form-range::-webkit-slider-runnable-track,
+.params-card .form-range::-moz-range-track {
+  background-color: #00000022;
+}
+
+
+/* === Blocos das checkboxes (AAA) melhor enquadrados e com linhas mais finas === */
+.aaa-card .form-check {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  position: relative;
+  padding: .45rem .6rem .45rem 2.1rem;  /* espaço à esquerda para o checkbox interno */
+  margin-bottom: .4rem !important;
+  border: .8px solid #000 !important;   /* linha um pouco mais fina */
+  border-radius: .35rem;
+  background: #fff;
+}
+.aaa-card .form-check-input {
+  position: absolute;
+  left: .6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+}
+.aaa-card .form-check-label { margin: 0; line-height: 1.2; }
+
+/* Caixas de seleção com bordas escuras porém um pouco mais finas */
+.form-check-input {
+  border: 1.5px solid #000 !important;
+  box-shadow: none !important;
+  accent-color: #000;
+}
+.form-check-input:checked {
+  background-color: #000 !important;
+  border-color: #000 !important;
+}
+
+/* Bordas internas dos grupos (Qualificadores e AAA) mais finas */
+.params-card .card-body > .mb-2,
+.params-card .card-body > .mb-0 {
+  border-width: .8px !important;
+}
+.aaa-card .card-body .row.g-2 > [class^="col-"] {
+  border-width: .8px !important;
+}
+
+
+/* === UNIFORMIZAÇÃO: todas as bordas com 1px e pretas === */
+.table, .table-bordered, .table>:not(caption)>*>*, .table-bordered>:not(caption)>*>*,
+.card, .card-header, .card-footer,
+.params-card .card-body > .mb-2, .params-card .card-body > .mb-0,
+.aaa-card .card-body .row.g-2 > [class^="col-"], .aaa-card .form-check,
+.params-card input.form-control, .aaa-card input.form-control,
+.form-check-input {
+  border-color: #000 !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+
+
+/* === PASSO FINAL: uniformização absoluta das bordas (1px) === */
+:root { --border-w: 0.5px; }
+/* Tabelas e cards (inclusive cabeçalhos/rodapés e células internas) */
+.table, .table-bordered,
+.table>:not(caption)>*>*, .table-bordered>:not(caption)>*>*,
+.card, .card-header, .card-footer {
+  border-color:#000 !important; border-width:var(--border-w) !important; border-style:solid !important;
+}
+/* Blocos internos dos cards */
+.params-card .card-body > .mb-2,
+.params-card .card-body > .mb-0,
+.aaa-card .card-body .row.g-2 > [class^="col-"],
+.aaa-card .form-check {
+  border-color:#000 !important; border-width:var(--border-w) !important; border-style:solid !important;
+}
+/* Inputs, incluindo checkboxes, selects e campos numéricos */
+.form-check-input,
+input.form-control, select.form-select, textarea.form-control {
+  border-color:#000 !important; border-width:var(--border-w) !important; border-style:solid !important;
+}
+/* Impressão mantém a mesma espessura */
+@media print {
+  .table, .table-bordered,
+  .table>:not(caption)>*>*, .table-bordered>:not(caption)>*>*,
+  .card, .card-header, .card-footer,
+  .params-card .card-body > .mb-2,
+  .params-card .card-body > .mb-0,
+  .aaa-card .card-body .row.g-2 > [class^="col-"],
+  .aaa-card .form-check,
+  .form-check-input,
+  input.form-control, select.form-select, textarea.form-control {
+    border-width: var(--border-w) !important;
+  }
+}
+
+
+/* === DIFERENCIAÇÃO FINAL: bordas externas mais grossas e internas mais finas === */
+:root { --border-w-outer: 1px; --border-w-inner: 0.5px; }
+/* Externas: cards e tabelas (contornos) */
+.card, .card-header, .card-footer,
+.table, .table-bordered {
+  border-width: var(--border-w-outer) !important;
+  border-color: #000 !important;
+  border-style: solid !important;
+}
+/* Internas: células da tabela, blocos internos e controles */
+.table>:not(caption)>*>*, .table-bordered>:not(caption)>*>*,
+.params-card .card-body > .mb-2, .params-card .card-body > .mb-0,
+.aaa-card .card-body .row.g-2 > [class^="col-"], .aaa-card .form-check,
+input.form-control, select.form-select, textarea.form-control,
+.form-check-input {
+  border-width: var(--border-w-inner) !important;
+  border-color: #000 !important;
+  border-style: solid !important;
+}
+
+/* Impressão mantém os mesmos diferenciais */
+@media print {
+  .card, .card-header, .card-footer,
+  .table, .table-bordered {
+    border-width: var(--border-w-outer) !important;
+  }
+  .table>:not(caption)>*>*, .table-bordered>:not(caption)>*>*,
+  .params-card .card-body > .mb-2, .params-card .card-body > .mb-0,
+  .aaa-card .card-body .row.g-2 > [class^="col-"], .aaa-card .form-check,
+  input.form-control, select.form-select, textarea.form-control,
+  .form-check-input {
+    border-width: var(--border-w-inner) !important;
+  }
+}
+
+
+/* === Correção: todas as bordas externas mais grossas (tabelas) === */
+:root { --border-w-outer: 1.25px; --border-w-inner: 0.5px; }
+
+/* Cards: grossas em todas as laterais */
+.card, .card-header, .card-footer {
+  border-color:#000 !important;
+  border-top-width: var(--border-w-outer) !important;
+  border-right-width: var(--border-w-outer) !important;
+  border-bottom-width: var(--border-w-outer) !important;
+  border-left-width: var(--border-w-outer) !important;
+  border-style: solid !important;
+}
+
+/* TABELA COM .table-bordered (com border-collapse) */
+/* bordas internas finas como padrão */
+.table-bordered > :not(caption) > tr > * {
+  border-color:#000 !important;
+  border-width: var(--border-w-inner) !important;
+  border-style: solid !important;
+}
+
+/* bordas EXTERNAS reforçadas */
+.table-bordered > thead > tr:first-child > * {
+  border-top-width: var(--border-w-outer) !important;
+}
+.table-bordered > :not(caption) > tr > *:first-child {
+  border-left-width: var(--border-w-outer) !important;
+}
+.table-bordered > :not(caption) > tr > *:last-child {
+  border-right-width: var(--border-w-outer) !important;
+}
+.table-bordered > :not(caption) > tr:last-child > * {
+  border-bottom-width: var(--border-w-outer) !important;
+}
+
+
+ /* 🔓 MODO EXPANDIDO: o card deixa de ter limite e empurra o resto da página */
+.enquadramentos-card.expanded { 
+    max-height: none !important;   /* <- ESSENCIAL */
+    overflow: visible;             /* evita clipping */
+    }
+
+.enquadramentos-card.expanded .table-scroll {
+    max-height: none !important;   /* remove a rolagem interna */
+    overflow: visible;
+    }
+
+/* Mesma lógica para impressão */
+@media print {
+  .card, .card-header, .card-footer {
+    border-top-width: var(--border-w-outer) !important;
+    border-right-width: var(--border-w-outer) !important;
+    border-bottom-width: var(--border-w-outer) !important;
+    border-left-width: var(--border-w-outer) !important;
+  }
+  .table-bordered > :not(caption) > tr > * { border-width: var(--border-w-inner) !important; }
+  .table-bordered > thead > tr:first-child > * { border-top-width: var(--border-w-outer) !important; }
+  .table-bordered > :not(caption) > tr > *:first-child { border-left-width: var(--border-w-outer) !important; }
+  .table-bordered > :not(caption) > tr > *:last-child { border-right-width: var(--border-w-outer) !important; }
+  .table-bordered > :not(caption) > tr:last-child > * { border-bottom-width: var(--border-w-outer) !important; }
+}
+
+
+/*Breno - eu adicionei essa animação.*/
+
+/* === POLISH VISUAL / MICRO-ANIMAÇÕES ==================================== */
+
+/* Suaviza realce do card e transições */
+.enquadramentos-card { transition: box-shadow .25s ease, transform .2s ease; }
+.enquadramentos-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.enquadramentos-card.expanded { transform: translateZ(0); }
+
+/* Expansão mais fluida do corpo com rolagem interna */
+.enquadramentos-card .table-scroll { transition: max-height .25s ease; }
+
+/* Cabeçalho colado com sombra quando rolar a lista */
+#tableEnquadramento thead {
+  position: sticky; top: 0; z-index: 2; background: #fff;
+  transition: box-shadow .2s ease;
+}
+.table-scroll.scrolled #tableEnquadramento thead {
+  box-shadow: 0 2px 0 rgba(0,0,0,.12);
+}
+
+/* Realces de linha: hover e selecionada */
+#tableEnquadramento tbody tr { transition: background-color .12s ease, box-shadow .12s ease; }
+#tableEnquadramento tbody tr:hover { background-color: #f6f8ff; }
+#tableEnquadramento tbody tr:has(input:checked),
+#tableEnquadramento tbody tr.is-checked { /* .is-checked = fallback JS */
+  background: #e9f2ff;
+  box-shadow: inset 0 0 0 9999px rgba(13,110,253,.06);
+}
+
+/* Checkboxes mais perceptíveis ao focar/hover */
+#tableEnquadramento input.form-check-input {
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+#tableEnquadramento input.form-check-input:hover { transform: scale(1.06); }
+#tableEnquadramento input.form-check-input:focus { box-shadow: 0 0 0 .2rem rgba(13,110,253,.25) !important; }
+
+/* Botões com micro-interações */
+.btn { transition: transform .06s ease, background-color .15s ease, color .15s ease; }
+.btn:active { transform: scale(.98); }
+.btn-outline-primary:hover { background:#0d6efd; color:#fff; }
+.btn-outline-secondary:hover{ background:#6c757d; color:#fff; }
+.btn-outline-success:hover { background:#198754; color:#fff; }
+
+/* Campo de filtro com leve destaque ao focar */
+#filtroEnquadramentos {
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+#filtroEnquadramentos:focus {
+  border-color:#0d6efd !important;
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.2);
+}
+
+/* Badge do total com look um pouco mais “chip” */
+.badge.text-bg-secondary {
+  background:#212529;
+  border: 1px solid #000;
+  border-radius:.35rem;
+}
+
+/* Transição suave na área de resultado (quando reaparecer) */
+.resultado-card .card-body { transition: opacity .2s ease; }
+.resultado-card .card-body[style*="display: none"] { opacity: 0; }
+
+
+/* Espaço extra quando expandido (empurra levemente o conteúdo seguinte) */
+.enquadramentos-card.expanded { 
+  margin-bottom: .75rem; 
+}
+
+/* Transição de altura/sombra do card (expansão mais suave) */
+.enquadramentos-card { 
+  transition: max-height .25s ease, box-shadow .25s ease, transform .2s ease; 
+}
+
